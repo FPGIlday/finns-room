@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="A closer look at Finn’s bedroom and study space.">
+<title>Finn’s Room | A closer look</title>
+<style>
+@font-face{font-family:Hand;src:url("assets/handwritten.ttf") format("truetype");font-display:swap}
+@font-face{font-family:DM;src:url("assets/sans.ttf") format("truetype");font-display:swap}
+:root{--ink:#25352e;--muted:#64716a;--paper:#f8f7f1;--line:#d8ddd5;--green:#164438;--accent:#c7e6b2;--white:#fff;--shadow:0 18px 60px rgba(20,35,30,.23)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:DM,system-ui,sans-serif;line-height:1.45}
+button{font:inherit;cursor:pointer;color:inherit}
+button:focus-visible{outline:3px solid #ac742f;outline-offset:4px}
+header{max-width:1560px;margin:auto;padding:clamp(25px,4vw,56px) clamp(16px,4vw,60px) 24px;display:flex;justify-content:space-between;gap:24px;align-items:end}
+h1{font-family:Hand,sans-serif;letter-spacing:-.03em;font-size:clamp(48px,6vw,80px);line-height:.94;margin:0 0 8px;font-weight:400}
+.subtitle{font-size:clamp(15px,1.3vw,17px);margin:0;color:var(--muted)}
+.hint{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--muted);white-space:nowrap}
+.legend-dot{width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--green);box-shadow:0 0 0 3px #d5e0d6}
+main{max-width:1560px;padding:0 clamp(12px,4vw,60px) 40px;margin:auto}
+.viewer-shell{border:1px solid #bdc8bc;border-radius:12px;overflow:hidden;background:#19312b;position:relative;box-shadow:0 8px 30px #263d3021}
+.toolbar{background:#fafbf7;display:flex;align-items:center;justify-content:space-between;padding:10px 14px;gap:14px;min-height:60px;border-bottom:1px solid var(--line)}
+.toolbar-left{display:flex;align-items:center;gap:9px;color:#56645a;font-size:14px}
+.toolbar-right{display:flex;align-items:center;gap:7px}
+.control{background:#fff;border:1px solid #c7d0c7;min-width:41px;height:39px;display:flex;align-items:center;justify-content:center;border-radius:7px;padding:0 12px;gap:6px;font-size:14px;font-weight:600;white-space:nowrap}
+.control:disabled{opacity:.4;cursor:not-allowed}
+.control:hover:not(:disabled){background:#e4ecde}
+.control svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.zoom-label{min-width:48px;text-align:center;font-variant-numeric:tabular-nums;font-size:14px}
+.viewport{position:relative;width:100%;aspect-ratio:2048/543;overflow:hidden;touch-action:none;cursor:grab;user-select:none;background:#162b23}
+.viewport.dragging{cursor:grabbing}
+.viewer-shell.expanded{position:fixed;inset:0;z-index:10;display:flex;flex-direction:column;border:0;border-radius:0}
+.viewer-shell.expanded .viewport{flex:1;aspect-ratio:auto;max-height:none;min-height:0}
+.viewer-shell.expanded .toolbar,.viewer-shell.expanded .toolstrip{flex-shrink:0}
+body.photo-expanded{overflow:hidden}
+.sound-controls{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0 0}
+.sound-controls button{border:1px solid #c8d2c2;background:#e9eee3;border-radius:7px;padding:8px 10px;min-height:39px;font:14px DM,sans-serif}
+.sound-controls button:hover{background:#dce8d4}
+.media audio{width:100%;margin:8px 0 0}
+.sound-message{font:13px DM,sans-serif;color:#64716a;margin:8px 0 0}
+.stage{position:absolute;left:0;top:0;transform-origin:0 0;width:100%;will-change:transform}
+.room{display:block;width:100%;height:auto;pointer-events:none;-webkit-user-drag:none}
+.marker{position:absolute;transform:translate(-50%,-50%) scale(var(--inverse,1));width:26px;height:26px;display:grid;place-content:center;border:none;background:none;padding:0;border-radius:50%;z-index:2;cursor:pointer;touch-action:none}
+.marker::before{content:"";width:12px;height:12px;background:#fffdf4;border:2px solid #275343;border-radius:50%;box-shadow:0 0 0 3px #ffffff80,0 2px 6px #15221f9c;transition:transform .15s,background .15s}
+.marker:hover::before,.marker:focus-visible::before{transform:scale(1.35);background:#c8e6ad}
+.marker.active::before{background:#bce799;box-shadow:0 0 0 4px #e6f8caac,0 2px 10px #17291d}
+.marker.visited:not(.active)::before{background:#c6ddb5}
+.marker:hover,.marker:focus-visible,.marker.active{z-index:3}
+.marker[aria-label]::after{content:attr(data-tip);position:absolute;white-space:nowrap;background:#173e34;color:#fff;font:13px DM,sans-serif;padding:6px 9px;border-radius:5px;bottom:29px;left:50%;transform:translateX(-50%);display:none;pointer-events:none}
+@media(hover:hover){.marker:hover::after{display:block}}
+.toolstrip{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 15px;background:#f9faf6}
+.overview{position:relative;width:clamp(137px,22vw,250px);aspect-ratio:2048/543;overflow:hidden;border:1px solid #a5b4a6;border-radius:4px;cursor:crosshair;flex:none}
+.overview img{width:100%;height:100%;display:block}
+.indicator{position:absolute;border:2px solid #fff;background:#a7d5ab30;box-shadow:0 0 0 1px #254639;pointer-events:none;min-width:4px;min-height:4px}
+.status{font-size:13px;color:#67776c;text-align:right}
+.browse{margin:26px 3px 0;display:flex;gap:17px;align-items:baseline;flex-wrap:wrap}
+.browse h2{font-family:Hand,sans-serif;font-size:31px;line-height:1;margin:0;font-weight:400}
+.browse p{margin:0;font-size:13px;color:var(--muted)}
+.index{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 20px;margin:13px 0 0;padding:0}
+.index button{border:0;border-bottom:1px solid var(--line);padding:12px 5px;display:flex;align-items:center;gap:9px;width:100%;background:none;text-align:left;font-size:15px}
+.index button::before{content:"";width:7px;height:7px;flex:none;background:#a3b5a3;border:1px solid #627c65;border-radius:50%}
+.index button:hover,.index button.active{color:#14553d;background:#e9eee5}
+.index button.visited::before{background:#397d56}
+.note{position:fixed;z-index:20;width:min(380px,calc(100vw - 24px));max-height:calc(100dvh - 36px);background:#fffdf4;border:1px solid #d0c9b4;border-radius:10px;padding:24px 22px 18px;box-shadow:var(--shadow);overflow:auto;color:#263c31}
+.note[hidden]{display:none}
+.note::before{content:"";position:absolute;top:0;left:22px;right:22px;height:3px;background:#b9cbb0;border-radius:0 0 2px 2px}
+.note-title{font-family:Hand,sans-serif;font-size:34px;font-weight:400;line-height:1;margin:6px 30px 10px 0}
+.note-text{font-family:Hand,sans-serif;font-size:26px;line-height:1.21;margin:0 0 16px}
+.note-text em{font-style:normal;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+.note-close{position:absolute;right:12px;top:12px;background:#f3f1e8;border:1px solid #e1ddd1;border-radius:50%;width:32px;height:32px;font:24px/25px DM,sans-serif}
+.media{margin:10px 0 17px}
+.media img,.media video{display:block;width:100%;max-height:52vh;object-fit:contain;border-radius:5px;background:#e9e6dc}
+.media .group-photo{aspect-ratio:919/1230;object-fit:cover;object-position:50% 22%;max-height:none}
+.media.lanyards{max-width:240px;margin:10px auto 17px}
+.media video{background:#18251f}.media.piano video{aspect-ratio:960/1182;max-height:min(39vh,400px)}
+.media figcaption{font-size:12px;color:#627165;margin-top:6px;line-height:1.35}
+.note-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.note-actions button{background:#e9eee3;border:1px solid #c8d2c2;border-radius:7px;min-height:39px;padding:8px 12px;font:14px DM,sans-serif;display:flex;gap:7px;align-items:center}
+.note-actions button:hover{background:#dce8d4}
+.note-actions svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round}
+.note-actions .next{margin-left:auto;background:none;border-color:transparent;padding:8px 0}
+@media(max-width:760px){header{align-items:flex-start;padding-top:27px;padding-bottom:18px}.hint{display:none}.toolbar{padding:8px 9px;gap:8px}.toolbar-left{font-size:13px}.toolbar-right{gap:4px}.control{padding:0 8px;min-width:34px;height:36px}.control svg{width:16px}.viewport{aspect-ratio:1.35;max-height:55vh}.toolstrip{gap:9px;padding:9px}.index{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 13px}.index button{font-size:14px}.note{left:12px!important;right:12px!important;top:auto!important;bottom:max(12px,env(safe-area-inset-bottom));width:auto;max-height:72dvh}.note-text{font-size:25px}.note-title{font-size:33px}.media img,.media video{max-height:37vh}.media.lanyards{max-width:180px}.status{font-size:12px}}
+@media(max-width:520px){#expandText{display:none}.toolbar-left{display:none}.toolbar{justify-content:end}}
+@media(max-width:375px){.toolbar-left{display:none}.toolbar{justify-content:flex-end}.control{padding:0 9px}.index{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header><div><h1>Finn’s Room</h1><p class="subtitle">A little glimpse into my world.</p></div><div class="hint"><span class="legend-dot"></span> Click a dot to find out more.</div></header>
+<main>
+<section class="viewer-shell" id="viewerShell" aria-label="Interactive panorama of Finn’s room">
+<div class="toolbar"><div class="toolbar-left">Explore the room</div><div class="toolbar-right" aria-label="Zoom controls">
+<button class="control" id="minus" aria-label="Zoom out" title="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<span class="zoom-label" id="zoomLabel" aria-live="polite">100%</span>
+<button class="control" id="plus" aria-label="Zoom in" title="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+<button class="control" id="reset" title="Show the whole picture"><svg viewBox="0 0 24 24"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4"/></svg> Fit</button>
+<button class="control" id="expand" aria-label="Expand photo" title="Expand photo" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M14 3h7v7M21 3l-7 7M10 21H3v-7M3 21l7-7"/></svg><span id="expandText">Expand</span></button>
+</div></div>
+<div class="viewport" id="viewport" tabindex="0" aria-label="Panorama. Drag to pan, pinch to zoom, or use plus and minus.">
+<div class="stage" id="stage"><img class="room" id="room" src="assets/room.webp" width="2048" height="543" alt="Panoramic photograph of Finn’s study: dresser with keepsakes, a desk beneath two windows, a bookshelf, artwork, and a digital piano." draggable="false"></div>
+</div>
+<div class="toolstrip"><div class="overview" id="overview" role="button" tabindex="0" aria-label="Panorama overview: click to jump to a location"><img src="assets/room.webp" alt="" draggable="false"><div class="indicator" id="indicator"></div></div><div class="status">Drag to explore · scroll or pinch to zoom</div></div>
+</section>
+<div class="browse"><h2>Things you’ll find</h2><p>Pick an object to jump straight to its story.</p></div>
+<ul class="index" id="index"></ul>
+</main>
+<section class="note" id="note" role="dialog" aria-modal="false" aria-labelledby="noteTitle" hidden>
+<button class="note-close" id="close" aria-label="Close note">×</button>
+<h2 class="note-title" id="noteTitle"></h2><p class="note-text" id="noteText"></p>
+<figure class="media" id="media" hidden></figure>
+<div class="note-actions"><button id="zoomObject"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4 4M7.5 10.5h6m-3-3v6"/></svg> Zoom to object</button><button class="next" id="next">Next object</button></div>
+</section>
+<script>
+const objects=[
+{id:"ski",title:"Ski stickers",text:"Stickers from various ski mountains.",x:116,y:47},
+{id:"planes",title:"Model airplanes",text:"Made by my great-grandfather.",x:225,y:157},
+{id:"bunker",title:"Bunker Hill",text:"Bunker Hill.",x:169,y:150},
+{id:"turtles",title:"Turtle collection",text:"My turtle collection.",x:198,y:184},
+{id:"nh",title:"New Hampshire’s 4,000-footers",text:"I’ve hiked Mount Moosilauke, Mount Tecumseh, Mount Osceola and East Osceola, Cannon Mountain, Mount Lafayette, Mount Lincoln, and Little Haystack Mountain.",x:409,y:121},
+{id:"mock",title:"Mock trial award",text:"A mock trial award that I still haven’t hung up.",x:567,y:333},
+{id:"presentations",title:"Presentations",text:"Presentation materials.",x:531,y:388},
+{id:"fuel",title:"Late-night study fuel",text:"High-calorie, no-nutrition late-night study fuel.",x:743,y:332},
+{id:"pride",title:"Pride flag",text:"Given to me by my geometry teacher, Mr. H.",x:753,y:185},
+{id:"irish",title:"Irish flag",text:"Given to me by an uncle who recently visited.",x:817,y:153},
+{id:"calculator",title:"Calculator",text:"Currently getting me through Calculus BC.",x:641,y:443},
+{id:"laptop",title:"My laptop",text:"A Chromebook issued by my school during COVID and still going strong. Its best feature is the sticker from Downshift Coffee in Belfast, Maine.",x:833,y:452},
+{id:"coffee",title:"Downshift Coffee",text:"Home of the best latte I’ve ever had.",x:774,y:435,media:"coffee.jpg",alt:"Downshift Coffee storefront in Belfast, Maine."},
+{id:"plant",title:"A plant I can’t kill",text:"A plant that I can’t kill.",x:992,y:322},
+{id:"headphones",title:"Headphones",text:"My Spotify Wrapped would feature plenty of Modest Mouse, Empire of the Sun, Bag Raiders, and Ingrid Michaelson.",x:981,y:408},
+{id:"speech",title:"Alumni awards speech",text:"Materials from a recent speech I gave at Lowell High’s alumni awards ceremony.",x:1120,y:389,media:"alumni.webp",alt:"Finnegan Gilday speaking at the Lowell High School Distinguished Alumni ceremony.",caption:"Lowell High School Distinguished Alumni ceremony"},
+{id:"lanyards",title:"Lanyards",text:"Lanyards from events and competitions. So. Many. Lanyards.",x:1138,y:231,media:"lanyards.webp",alt:"Lowell High BPA members posing on the stairs wearing their medals and lanyards.",caption:"Lowell High BPA at the 2026 state leadership conference"},
+{id:"books",title:"Bookshelf",text:"My favorites in this collection are: <em>To Kill a Mockingbird</em>, <em>Of Mice and Men</em>, <em>One Flew Over the Cuckoo’s Nest</em>, and <em>Why Didn’t They Ask Evans?</em>",x:1298,y:204},
+{id:"art",title:"Art",text:"Not sure where this painting came from, but I think it’s kind of cool. A little bit of street art, a little bit of Roy Lichtenstein.",x:1693,y:124},
+{id:"piano",title:"Piano",text:"I enjoy several styles—classical, contemporary, and some jazz frameworks.",x:1755,y:389,video:"piano.mp4",caption:"A little sample of me playing."}
+];
+const viewport=document.getElementById("viewport"),stage=document.getElementById("stage"),note=document.getElementById("note"),index=document.getElementById("index"),media=document.getElementById("media"),overview=document.getElementById("overview"),indicator=document.getElementById("indicator"),room=document.getElementById("room");
+const viewerShell=document.getElementById("viewerShell"),expandButton=document.getElementById("expand");
+const markers=new Map(),indexButtons=new Map(),visited=new Set();
+let zoom=1,tx=0,ty=0,bw=0,bh=0,vw=0,vh=0,selected=null,lastFocus=null,initial=true;
+const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+function limits(){return {w:bw*zoom,h:bh*zoom}}
+function render(){const {w,h}=limits();tx=w<=vw?(vw-w)/2:clamp(tx,vw-w,0);ty=h<=vh?(vh-h)/2:clamp(ty,vh-h,0);stage.style.width=bw+"px";stage.style.transform=`translate(${tx}px,${ty}px) scale(${zoom})`;stage.style.setProperty("--inverse",1/zoom);document.getElementById("zoomLabel").textContent=Math.round(zoom*100)+"%";document.getElementById("minus").disabled=zoom<=1.001;document.getElementById("plus").disabled=zoom>=5.999;indicator.style.left=(clamp(-tx/w,0,1)*100)+"%";indicator.style.top=(clamp(-ty/h,0,1)*100)+"%";indicator.style.width=Math.min(100,vw/w*100)+"%";indicator.style.height=Math.min(100,vh/h*100)+"%";}
+function resize(){let cx=bw?((vw/2-tx)/(bw*zoom)):.5,cy=bh?((vh/2-ty)/(bh*zoom)):.5;vw=viewport.clientWidth;vh=viewport.clientHeight;bw=vw;bh=bw*543/2048;if(initial){zoom=vw<760?Math.min(3.5,Math.max(1,vh/bh)):1;initial=false;}tx=vw/2-cx*bw*zoom;ty=vh/2-cy*bh*zoom;render()}
+function setZoom(next,ax=vw/2,ay=vh/2){next=clamp(next,1,6);const scale=next/zoom;tx=ax-(ax-tx)*scale;ty=ay-(ay-ty)*scale;zoom=next;render()}
+function jump(o,z=zoom){zoom=clamp(z,1,6);tx=vw/2-o.x/2048*bw*zoom;ty=vh/2-o.y/543*bh*zoom;render()}
+function fit(){zoom=1;tx=0;ty=(vh-bh)/2;render()}
+function closeNote(returnFocus=false){note.hidden=true;media.querySelectorAll("video,audio").forEach(m=>m.pause());media.replaceChildren();media.hidden=true;selected=null;for(const m of markers.values()){m.classList.remove("active");m.setAttribute("aria-expanded","false")}for(const b of indexButtons.values())b.classList.remove("active");if(returnFocus&&lastFocus?.isConnected)lastFocus.focus({preventScroll:true})}
+function positionNote(o){if(innerWidth<=760)return;const r=markers.get(o.id).getBoundingClientRect(),gap=16;let left=r.right+gap;if(left+note.offsetWidth>innerWidth-12)left=r.left-gap-note.offsetWidth;left=clamp(left,12,innerWidth-note.offsetWidth-12);let top=clamp(r.top-24,12,Math.max(12,innerHeight-note.offsetHeight-12));if(r.top<0||r.bottom>innerHeight){left=innerWidth-note.offsetWidth-16;top=clamp(100,12,Math.max(12,innerHeight-note.offsetHeight-12))}note.style.left=left+"px";note.style.top=top+"px"}
+function openNote(o,source){if(selected===o.id){closeNote(true);return}lastFocus=source||markers.get(o.id);selected=o.id;visited.add(o.id);for(const [id,m] of markers){m.classList.toggle("active",id===o.id);m.classList.toggle("visited",visited.has(id));m.setAttribute("aria-expanded",String(id===o.id))}for(const [id,b] of indexButtons){b.classList.toggle("active",id===o.id);b.classList.toggle("visited",visited.has(id))}document.getElementById("noteTitle").textContent=o.title;document.getElementById("noteText").innerHTML=o.text;media.querySelectorAll("video,audio").forEach(m=>m.pause());media.replaceChildren();media.className="media "+o.id;
+if(o.media){let img=document.createElement("img");img.src="assets/"+o.media;img.alt=o.alt;if(o.id==="lanyards")img.className="group-photo";img.addEventListener("load",()=>{if(selected===o.id)positionNote(o)});media.append(img)}if(o.video){let v=document.createElement("video");v.src="assets/"+o.video;v.controls=true;v.preload="metadata";v.playsInline=true;v.setAttribute("aria-label","Finn playing the piano");v.muted=false;v.defaultMuted=false;v.volume=1;
+const controls=document.createElement("div");controls.className="sound-controls";
+const play=document.createElement("button");play.textContent="Play with sound";play.type="button";
+const audioButton=document.createElement("button");audioButton.textContent="Audio only";audioButton.type="button";
+const a=document.createElement("audio");a.src="assets/piano-audio.mp3";a.controls=true;a.preload="none";a.hidden=true;a.setAttribute("aria-label","Piano recording, audio only");
+const msg=document.createElement("p");msg.className="sound-message";msg.textContent="Use the speaker icon to adjust volume.";
+play.onclick=()=>{a.pause();a.hidden=true;v.muted=false;v.volume=1;v.play().catch(()=>{msg.textContent="Try the video’s play button, or select Audio only."})};
+audioButton.onclick=()=>{v.pause();a.hidden=false;a.muted=false;a.volume=1;a.play().catch(()=>{msg.textContent="Use the play button on the audio player."})};
+v.addEventListener("play",()=>a.pause());a.addEventListener("play",()=>v.pause());
+controls.append(play,audioButton);media.append(v,controls,a,msg)}if(o.caption){let cap=document.createElement("figcaption");cap.textContent=o.caption;media.append(cap)}media.hidden=!o.media&&!o.video;note.hidden=false;positionNote(o);document.getElementById("close").focus({preventScroll:true})}
+for(const o of objects){const b=document.createElement("button");b.type="button";b.className="marker";b.style.left=(o.x/2048*100)+"%";b.style.top=(o.y/543*100)+"%";b.setAttribute("aria-label",o.title);b.setAttribute("aria-expanded","false");b.setAttribute("aria-controls","note");b.dataset.tip=o.title;b.addEventListener("pointerdown",e=>e.stopPropagation());b.addEventListener("click",e=>{e.stopPropagation();openNote(o,b)});stage.append(b);markers.set(o.id,b);
+const li=document.createElement("li"),ib=document.createElement("button");ib.textContent=o.title;ib.addEventListener("click",()=>{viewport.scrollIntoView({block:"center",behavior:"instant"});jump(o,Math.max(zoom,innerWidth<=760?3.5:1));openNote(o,ib)});li.append(ib);index.append(li);indexButtons.set(o.id,ib)}
+document.getElementById("close").onclick=()=>closeNote(true);
+document.getElementById("zoomObject").onclick=()=>{const o=objects.find(o=>o.id===selected);if(o){jump(o,Math.max(3.5,zoom));closeNote(false);viewport.focus({preventScroll:true})}};
+document.getElementById("next").onclick=()=>{let i=objects.findIndex(o=>o.id===selected);const o=objects[(i+1)%objects.length];jump(o,zoom);openNote(o,markers.get(o.id))};
+document.getElementById("minus").onclick=()=>{closeNote();setZoom(zoom/1.35)};
+document.getElementById("plus").onclick=()=>{closeNote();setZoom(zoom*1.35)};
+document.getElementById("reset").onclick=()=>{closeNote();fit()};
+function toggleExpand(){closeNote();const on=!viewerShell.classList.contains("expanded");viewerShell.classList.toggle("expanded",on);document.body.classList.toggle("photo-expanded",on);expandButton.setAttribute("aria-pressed",String(on));expandButton.setAttribute("aria-label",on?"Exit expanded photo":"Expand photo");expandButton.title=on?"Exit expanded photo":"Expand photo";document.getElementById("expandText").textContent=on?"Exit":"Expand";requestAnimationFrame(()=>{resize();if(on){const target=Math.min(6,Math.max(1,vh/bh));jump({x:1024,y:271.5},target)}else fit()})}
+expandButton.onclick=toggleExpand;
+const pointers=new Map();let pan=null,pinch=null;
+function local(e){const r=viewport.getBoundingClientRect();return {x:e.clientX-r.left,y:e.clientY-r.top}}
+function dist(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+viewport.addEventListener("pointerdown",e=>{if(e.button!==0&&e.pointerType==="mouse")return;if(e.target.closest(".marker"))return;closeNote(false);const p=local(e);pointers.set(e.pointerId,p);viewport.setPointerCapture(e.pointerId);viewport.classList.add("dragging");if(pointers.size===1)pan={x:p.x,y:p.y,tx,ty};if(pointers.size===2){const [a,b]=pointers.values();let mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};pinch={d:dist(a,b),zoom,ix:(mid.x-tx)/zoom,iy:(mid.y-ty)/zoom};pan=null}});
+viewport.addEventListener("pointermove",e=>{if(!pointers.has(e.pointerId))return;const p=local(e);pointers.set(e.pointerId,p);if(pointers.size>=2&&pinch){const [a,b]=pointers.values();const mid={x:(a.x+b.x)/2,y:(a.y+b.y)/2};zoom=clamp(pinch.zoom*dist(a,b)/Math.max(1,pinch.d),1,6);tx=mid.x-pinch.ix*zoom;ty=mid.y-pinch.iy*zoom;render()}else if(pan){tx=pan.tx+p.x-pan.x;ty=pan.ty+p.y-pan.y;render()}});
+function end(e){pointers.delete(e.pointerId);if(pointers.size===1){const p=[...pointers.values()][0];pan={x:p.x,y:p.y,tx,ty};pinch=null}else if(!pointers.size){pan=null;pinch=null;viewport.classList.remove("dragging")}}
+viewport.addEventListener("pointerup",end);viewport.addEventListener("pointercancel",end);viewport.addEventListener("lostpointercapture",end);
+viewport.addEventListener("wheel",e=>{e.preventDefault();closeNote();const p=local(e);setZoom(zoom*Math.exp(-e.deltaY*.002),p.x,p.y)},{passive:false});
+viewport.addEventListener("dblclick",e=>{if(e.target.closest(".marker"))return;const p=local(e);setZoom(zoom*1.7,p.x,p.y)});
+overview.addEventListener("click",e=>{const r=overview.getBoundingClientRect();closeNote();const x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;jump({x:x*2048,y:y*543},zoom===1?2.5:zoom)});
+overview.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();closeNote();fit()}});
+viewport.addEventListener("keydown",e=>{if(e.target!==viewport)return;const keys=["ArrowLeft","ArrowRight","ArrowUp","ArrowDown","+","=","-","Home"];if(!keys.includes(e.key))return;e.preventDefault();if(e.key==="+"||e.key==="=")setZoom(zoom*1.3);else if(e.key==="-")setZoom(zoom/1.3);else if(e.key==="Home")fit();else{tx+=e.key==="ArrowLeft"?70:e.key==="ArrowRight"?-70:0;ty+=e.key==="ArrowUp"?70:e.key==="ArrowDown"?-70:0;render()}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(!note.hidden)closeNote(true);else if(viewerShell.classList.contains("expanded"))toggleExpand()}});
+document.addEventListener("pointerdown",e=>{if(!note.hidden&&!note.contains(e.target)&&!e.target.closest(".marker,.index button,.toolbar button,.overview"))closeNote()});
+new ResizeObserver(()=>{resize();if(selected)positionNote(objects.find(o=>o.id===selected))}).observe(viewport);
+
+resize();
+</script>
+</body>
+</html>
